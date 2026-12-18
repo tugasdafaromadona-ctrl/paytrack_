@@ -16,6 +16,7 @@ String t(String id, [Map<String, Object>? a]) {
 }
 
 const _en = <String, String>{
+  'Sumber Pemasukan (Opsional)': 'Income Source (Optional)',
   'Akun berhasil dibuat! Silakan login dengan email dan password Anda.':
       'Account created! Please log in with your email and password.',
   'Masuk dengan Google': 'Sign in with Google',

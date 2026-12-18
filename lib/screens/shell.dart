@@ -18,6 +18,7 @@ const Map<String, (String, String, Color)> kMoods = {
   'senang': ('Senang', '😊', Color(0xFFF59E0B)),
   'stres': ('Stres', '😫', Color(0xFF8B5CF6)),
   'terencana': ('Terencana', '🎯', Color(0xFF0B63F6)),
+  'santai': ('Nongkrong', '☕', Color(0xFFF59E0B)),
 };
 
 /// Dialog pemberitahuan saat saldo tidak cukup / habis.
@@ -516,31 +517,28 @@ class _DashState extends State<DashboardScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      t('Halo, {n} 👋', {
-                                        'n': fullName.split(' ').first,
-                                      }),
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 19,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  if (activeReward != null &&
-                                      activeReward >= 2) ...[
-                                    const SizedBox(width: 8),
-                                    ActiveRewardBadge(
-                                      level: activeReward,
-                                      isCompact: true,
-                                    ),
-                                  ],
-                                ],
+                              Text(
+                                t('Halo, {n} 👋', {
+                                  'n': fullName.split(' ').first,
+                                }),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               ),
+                              if (activeReward != null && activeReward >= 2)
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 3,
+                                    bottom: 2,
+                                  ),
+                                  child: ActiveRewardBadge(
+                                    level: activeReward,
+                                    isCompact: true,
+                                  ),
+                                ),
                               Text(
                                 streak.isAtRisk
                                     ? '⚠️ Catat hari ini agar streak ${streak.count} hari terjaga!'
@@ -1583,6 +1581,8 @@ class _AddTxState extends State<AddTxScreen> {
           (i) => setState(() {
             inc = i == 0;
             cat = null;
+            mood =
+                null; // pilihan pemasukan dan pengeluaran tidak boleh tertukar
           }),
           colors: const [kGreen, kRed],
         ),
@@ -1600,12 +1600,16 @@ class _AddTxState extends State<AddTxScreen> {
             prefixIcon: Icon(Icons.category_outlined, size: 20),
           ),
         ),
-        lbl('Mood & Perasaan Belanja (Opsional)'),
+        lbl(
+          inc
+              ? 'Sumber Pemasukan (Opsional)'
+              : 'Mood & Perasaan Belanja (Opsional)',
+        ),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final entry in kMoods.entries)
+            for (final entry in (inc ? kIncomeSources : kMoods).entries)
               ChoiceChip(
                 label: Text('${entry.value.$2} ${t(entry.value.$1)}'),
                 selected: mood == entry.key,

@@ -387,6 +387,8 @@ const kMoodsLegacy = <String, (String, String, Color)>{
   'butuh': ('Kebutuhan', '🛒', Color(0xFF3B82F6)),
   'santai': ('Nongkrong', '☕', Color(0xFFF59E0B)),
   'investasi': ('Investasi', '🚀', Color(0xFF8B5CF6)),
+  'stres': ('Stres', '😫', Color(0xFF8B5CF6)),
+  'terencana': ('Terencana', '🎯', Color(0xFF0B63F6)),
 };
 
 (String, String, Color)? moodOf(String? key) => key == null
