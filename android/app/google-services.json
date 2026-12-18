@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "801272271409",
+    "project_id": "paytrack-457e3",
+    "storage_bucket": "paytrack-457e3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:801272271409:android:c5fc623e2142c51bf0bb10",
+        "android_client_info": {
+          "package_name": "com.paytrack.paytrack"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "801272271409-4020vkaih0nvt1jbb83ru1h84q95jldk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.paytrack.paytrack",
+            "certificate_hash": "80aa6c387f2063f88547cb355ffd7dafb735cf17"
+          }
+        },
+        {
+          "client_id": "801272271409-on854s6ea40m7b69ljg5340nuvh1t45v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWluYWNbiNOCnbJH21pUgL4chJ9SJhu9g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "801272271409-on854s6ea40m7b69ljg5340nuvh1t45v.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

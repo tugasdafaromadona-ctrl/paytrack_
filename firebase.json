@@ -1,0 +1,37 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "paytrack-457e3",
+          "appId": "1:801272271409:android:c5fc623e2142c51bf0bb10",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "paytrack-457e3",
+          "configurations": {
+            "android": "1:801272271409:android:c5fc623e2142c51bf0bb10",
+            "web": "1:801272271409:web:092b1259ac315c7bf0bb10",
+            "windows": "1:801272271409:web:44452c1ebd0d6c1cf0bb10"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
